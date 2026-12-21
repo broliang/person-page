@@ -120,6 +120,7 @@
       "title": "The Goal Gets in the Way: Subgoal Relay for Long-Horizon LLM Agents",
       "venue": "ICLR 2027",
       "year": "2027",
+      "tags": ["CCF-A"],
       "isCorresponding": true,
       "status": "accepted"
     },
@@ -128,6 +129,7 @@
       "title": "When to Compress: Efficient LLM Reasoning on Graphs with One Billion Edges",
       "venue": "ICLR 2027",
       "year": "2027",
+      "tags": ["CCF-A"],
       "isCorresponding": true,
       "status": "accepted"
     },
@@ -155,6 +157,7 @@
       "title": "智能体技能元数据端到端投毒方法",
       "venue": "计算机科学",
       "year": "2027",
+      "tags": ["CCF-T2"],
       "isCorresponding": true,
       "status": "accepted"
     },
@@ -171,6 +174,7 @@
       "title": "CARE: Context-Augmented Relation Generation for Few-Shot Knowledge Graph Completion",
       "venue": "IEEE Trans. Neural Netw. Learn. Syst. (Early Access)",
       "year": "2026",
+      "tags": ["CCF-B", "中科院一区"],
       "isCorresponding": false,
       "pageUrl": "https://doi.org/10.1109/TNNLS.2026.3752174"
     },
