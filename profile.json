@@ -5,7 +5,8 @@
     "affiliation": "电子科技大学 智能计算研究院",
     "email": "shuangliang@uestc.edu.cn",
     "phone": "(+86) 15008470836",
-    "bio": "梁爽，现任电子科技大学智能计算研究院副研究员。从事大模型及知识增强应用相关研究，并取得较多创新性成果。发表学术论文 40 余篇，以第一作者/通讯作者身份发表多篇 CCF-A/B 类及中科院一区学术论文，包含 KDD, NeurIPS, VLDB, ICML, ACM MM, CIKM, IEEE TKDE, IEEE ICDE 等国际顶级期刊和会议。主持国家自然科学基金青年项目、四川省科技厅重点项目等；作为骨干参与多项国家级、省部级重大重点科研项目。",
+    "openReviewUrl": "https://openreview.net/profile?id=%7EShuang_Liang4",
+    "bio": "梁爽，现任电子科技大学智能计算研究院副研究员。从事大模型及知识增强应用相关研究，并取得较多创新性成果。已发表或获录用的学术论文共 50 余篇，以第一作者/通讯作者身份发表多篇 CCF-A/B 类及中科院一区学术论文，包含 KDD, NeurIPS, VLDB, ICML, ACM MM, CIKM, IEEE TKDE, IEEE ICDE 等国际顶级期刊和会议。主持国家自然科学基金青年项目、四川省科技厅重点项目等；作为骨干参与多项国家级、省部级重大重点科研项目。",
     "researchInterests": [
       "大语言模型 (Large Language Model)",
       "知识图谱 (Knowledge Graphs)",
@@ -115,6 +116,92 @@
   ],
   "publications": [
     {
+      "authors": "Renzhong Wang, Junhao Wen, Shiping Shen, Jiakai Li, Qizhi Chen, Rongzheng Wang, Yizhuo Ma, Muquan Li, Guangchun Luo, and Shuang Liang*",
+      "title": "The Goal Gets in the Way: Subgoal Relay for Long-Horizon LLM Agents",
+      "venue": "ICLR 2027",
+      "year": "2027",
+      "isCorresponding": true,
+      "status": "accepted"
+    },
+    {
+      "authors": "Rongzheng Wang, Shihao He, Ke Qin, Yizhuo Ma, Qizhi Chen, Muquan Li, Dingyuan Rao, Jielei Wang, and Shuang Liang*",
+      "title": "When to Compress: Efficient LLM Reasoning on Graphs with One Billion Edges",
+      "venue": "ICLR 2027",
+      "year": "2027",
+      "isCorresponding": true,
+      "status": "accepted"
+    },
+    {
+      "authors": "Jiakai Li, Ke Qin, Qizhi Chen, Yizhuo Ma, Renzhong Wang, Rongzheng Wang, and Shuang Liang*",
+      "title": "SaeaKV: Exploiting Attention Distribution Diversity for Adaptive KV Cache Eviction in Long-Context LLMs",
+      "venue": "AAAI 2027",
+      "year": "2027",
+      "tags": ["CCF-A"],
+      "isCorresponding": true,
+      "status": "accepted"
+    },
+    {
+      "authors": "Junchen Li, Liang Xu, Qizhi Chen, Rongzheng Wang, Chao Qi, Shihao He, Di Liang, Haibo Shi, and Shuang Liang*",
+      "title": "When Safety Becomes a Vulnerability: Exploiting LLM Alignment Homogeneity for Transferable Blocking in RAG",
+      "venue": "KDD 2027",
+      "year": "2027",
+      "tags": ["CCF-A"],
+      "isCorresponding": true,
+      "status": "accepted",
+      "pageUrl": "https://arxiv.org/abs/2603.03919"
+    },
+    {
+      "authors": "文骏豪、邓平、陈麒至、张东阳、秦科、梁爽*、罗光春",
+      "title": "智能体技能元数据端到端投毒方法",
+      "venue": "计算机科学",
+      "year": "2027",
+      "isCorresponding": true,
+      "status": "accepted"
+    },
+    {
+      "authors": "Qizhi Chen, Ke Qin, Rongzheng Wang, Yizhuo Ma, and Shuang Liang*",
+      "title": "Topology over Texts: Graph-Aware Large Language Model for Knowledge Graph Reasoning",
+      "venue": "ACM Trans. Knowl. Discov. Data (TKDD)",
+      "year": "2026",
+      "isCorresponding": true,
+      "status": "accepted"
+    },
+    {
+      "authors": "Jiakai Li, Ke Qin, Shuang Liang, Guangchun Luo, Athanasios V. Vasilakos, and Man-Fai Leung",
+      "title": "CARE: Context-Augmented Relation Generation for Few-Shot Knowledge Graph Completion",
+      "venue": "IEEE Trans. Neural Netw. Learn. Syst. (Early Access)",
+      "year": "2026",
+      "isCorresponding": false,
+      "pageUrl": "https://doi.org/10.1109/TNNLS.2026.3752174"
+    },
+    {
+      "authors": "Rongzheng Wang, Yihong Huang, Muquan Li, Jiakai Li, Di Liang, Bob Simons, Pei Ke, Shuang Liang*, and Ke Qin",
+      "title": "Dynamics-Aware Heuristic Design: Generating Efficient and Specialized Solvers via Large Language Models",
+      "venue": "IEEE Trans. Evol. Comput. (Early Access)",
+      "year": "2026",
+      "tags": ["中科院一区"],
+      "isCorresponding": true,
+      "pageUrl": "https://doi.org/10.1109/TEVC.2026.3743541"
+    },
+    {
+      "authors": "Rongzheng Wang, Jiakai Li, Renzhong Wang, Rongwei Wang, Yihong Huang, Dingyuan Rao, Jielei Wang, Shuang Liang*, and Ke Qin",
+      "title": "When Further Realization Is Unnecessary: Amortized Reasoning for Long-Horizon LLM Agents",
+      "venue": "NeurIPS 2026",
+      "year": "2026",
+      "tags": ["CCF-A", "Poster"],
+      "isCorresponding": true,
+      "pageUrl": "https://openreview.net/forum?id=XG5Qyr7wgj"
+    },
+    {
+      "authors": "Qizhi Chen, Junhao Wen, Shuang Liang*, Jiakai Li, Yizhuo Ma, Rongzheng Wang, and Ke Qin",
+      "title": "When Poison Meets Structure: Topology-based Defense against Poisoning Attack on Graph-based Retrieval-Augmented Generation",
+      "venue": "NeurIPS 2026",
+      "year": "2026",
+      "tags": ["CCF-A", "Poster"],
+      "isCorresponding": true,
+      "pageUrl": "https://openreview.net/forum?id=TirVWlIdjG"
+    },
+    {
       "authors": "Yizhuo Ma, Rongzheng Wang, Shuang Liang, Guangchun Luo, and Ke Qin",
       "title": "TopoLLM: LLM-driven adaptive tool learning for real-time emergency network topology planning",
       "venue": "Digit. Commun. Networks 12(2): 273-282 (2026)",
@@ -140,46 +227,48 @@
     {
       "authors": "Yuning Yang, Guowei Peng, Xiurui Xie, Minrui Jiang, Shuang Liang, and Guisong Liu",
       "title": "Toward Safe Quantization-Aware Fine-tuning: Understanding and Mitigating Safety Alignment Degradation",
-      "venue": "ICML 2026",
+      "venue": "ICML 2026: 145731-145749",
       "year": "2026",
       "tags": ["CCF-A"],
       "isCorresponding": false,
-      "pageUrl": "https://icml.cc/virtual/2026/poster/60934"
+      "pageUrl": "https://proceedings.mlr.press/v306/yang26bg.html"
     },
     {
       "authors": "Yihong Huang, Ke Qin, Rongzheng Wang, Muquan Li, Jiakai Li, Xiurui Xie, and Shuang Liang*",
       "title": "PADA-Coder: Improving Plan-Following Code Generation via Perturbation-Verified Attention Distillation and Dynamic Alignment",
-      "venue": "ICML 2026",
+      "venue": "ICML 2026: 47478-47505",
       "year": "2026",
       "tags": ["CCF-A"],
       "isCorresponding": true,
-      "pageUrl": "https://icml.cc/virtual/2026/poster/66045"
+      "pageUrl": "https://proceedings.mlr.press/v306/huang26ar.html"
     },
     {
       "authors": "Jiakai Li, Ke Qin, Rongzheng Wang, Yizhuo Ma, Qizhi Chen, Muquan Li, and Shuang Liang*",
       "title": "Stop When Further Reasoning Won't Help: Attention-State Adaptive Generation in Reasoning Models",
-      "venue": "ICML 2026",
+      "venue": "ICML 2026: 69468-69489",
       "year": "2026",
       "tags": ["CCF-A", "Spotlight"],
       "isCorresponding": true,
-      "pageUrl": "https://icml.cc/virtual/2026/poster/60517"
+      "pageUrl": "https://proceedings.mlr.press/v306/li26ev.html"
     },
     {
       "authors": "Rongzheng Wang, Zhe Wang, Ke Qin, Rongwei Wang, Muquan Li, Yizhuo Ma, Yihong Huang, Jielei Wang, and Shuang Liang*",
       "title": "Visual Graph Reasoning via Knowledge Compilation",
-      "venue": "ACM Multimedia 2026",
+      "venue": "ACM Multimedia 2026: 10451-10459",
       "year": "2026",
       "tags": ["CCF-A"],
       "isCorresponding": true,
-      "pageUrl": "https://arxiv.org/abs/2609.22327"
+      "pageUrl": "https://doi.org/10.1145/3767308.3836514",
+      "pdfUrl": "https://arxiv.org/pdf/2609.22327"
     },
     {
       "authors": "Yu Qing, Xiao Wang, Zhe Wang, Xiurui Xie, Ke Qin, and Shuang Liang*",
       "title": "The Prism of Interest: Refracting User Needs in Session-Based Recommendation",
-      "venue": "CIKM 2026",
+      "venue": "CIKM 2026: 4042-4052",
       "year": "2026",
-      "tags": ["CCF-B"],
-      "isCorresponding": true
+      "tags": ["CCF-B", "Oral"],
+      "isCorresponding": true,
+      "pageUrl": "https://doi.org/10.1145/3799682.3840905"
     },
     {
       "authors": "Qizhi Chen, Chao Qi, Yihong Huang, Muquan Li, Rongzheng Wang, Dongyang Zhang, Ke Qin, and Shuang Liang*",
