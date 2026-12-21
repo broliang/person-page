@@ -117,7 +117,7 @@ export const PublicationsSection: React.FC<{ publications: Publication[] }> = ({
                 <em className="text-slate-800">{venue.name}</em>
                 {venue.details && <>, {venue.details}</>}
                 {publication.year && <>, {publication.year}</>}.
-                {publication.status === 'accepted' && <span className="ml-2 text-[14px] lowercase text-slate-500">accept</span>}
+                {publication.status === 'accepted' && <span className="ml-2 whitespace-nowrap text-[13px] text-slate-500">[Accepted]</span>}
                 {publication.tags?.map(tag => (
                   <span key={tag} className="ml-2 whitespace-nowrap text-[13px] text-slate-500">[{tag}]</span>
                 ))}

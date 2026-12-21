@@ -34,6 +34,9 @@ describe('academic list sections', () => {
     expect(screen.getByRole('heading', { level: 1, name: profileData.profile.name })).toBeTruthy();
     expect(screen.getByRole('heading', { name: '简介 & 教育背景' })).toBeTruthy();
     expect(screen.getByText(profileData.profile.bio)).toBeTruthy();
+    const openReview = screen.getByRole('link', { name: 'OpenReview' });
+    expect(openReview.getAttribute('href')).toBe(profileData.profile.openReviewUrl);
+    expect(openReview.getAttribute('target')).toBe('_blank');
   });
 
   it('renders every research project as one compact numbered list item', async () => {
@@ -47,7 +50,7 @@ describe('academic list sections', () => {
     expect(within(list as HTMLOListElement).getByText(/国家自然科学基金委员会.*主持.*2025\.01/)).toBeTruthy();
   });
 
-  it('links every publication title and does not repeat a publication-page link', async () => {
+  it('links published papers and distinguishes accepted papers with and without public URLs', async () => {
     await renderLoadedApp();
     const section = screen.getByRole('heading', { name: '科研论文' }).closest('section');
     const citations = section?.querySelectorAll('ol > li');
@@ -57,15 +60,29 @@ describe('academic list sections', () => {
     expect(citations?.[1].textContent).toContain(profileData.publications[1].title);
     expect(citations?.[14].textContent).toContain(profileData.publications[14].title);
     expect(citations?.[0].querySelector('em')).toBeTruthy();
-    citations?.forEach(citation => expect(citation.querySelector('a')).toBeTruthy());
+    const papers = [...profileData.publications].sort((a, b) => Number(b.year) - Number(a.year));
+    citations?.forEach((citation, index) => {
+      const paper = papers[index];
+      const title = within(citation as HTMLElement).getByText(paper.title);
+      const href = paper.pageUrl || paper.pdfUrl;
+      if (href) {
+        expect(title.getAttribute('href')).toBe(href);
+      } else {
+        expect(paper.status).toBe('accepted');
+        expect(title.closest('a')).toBeNull();
+      }
+      expect(citation.textContent?.includes('[Accepted]')).toBe(paper.status === 'accepted');
+      expect(citation.querySelector('strong')?.textContent?.endsWith('*')).toBe(!!paper.isCorresponding);
+    });
     expect(section?.textContent).not.toContain('[论文页面]');
 
-    const kepoLinks = within(citations?.[8] as HTMLElement).getAllByRole('link');
+    const kepo = within(section as HTMLElement).getByRole('link', { name: /^KEPo:/ }).closest('li');
+    const kepoLinks = within(kepo as HTMLElement).getAllByRole('link');
     expect(kepoLinks).toHaveLength(2);
     expect(kepoLinks[0].getAttribute('href')).toBe('https://doi.org/10.1145/3774904.3792547');
     expect(kepoLinks[1].textContent).toBe('[PDF]');
     expect(kepoLinks.every(link => link.getAttribute('target') === '_blank')).toBe(true);
-    expect(section?.textContent).not.toContain('accept');
+    expect(kepo?.textContent).not.toContain('[Accepted]');
   });
 
   it('separates patents and software copyrights and labels numbers without inventing status', async () => {

@@ -4,6 +4,7 @@ export interface Profile {
   affiliation: string;
   email: string;
   phone: string;
+  openReviewUrl?: string;
   bio: string;
   researchInterests: string[];
   avatarUrl?: string;

@@ -5,6 +5,7 @@ import {
   MapPin, 
   GraduationCap, 
   Briefcase, 
+  BookOpen,
   Menu, 
   X, 
   Loader2
@@ -194,6 +195,12 @@ const App: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <MapPin size={16} /> 成都, 中国
                 </div>
+                {resumeData.profile.openReviewUrl && (
+                  <a href={resumeData.profile.openReviewUrl} target="_blank" rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-blue-700 underline-offset-2 hover:underline">
+                    <BookOpen size={16} aria-hidden="true" /> OpenReview
+                  </a>
+                )}
               </div>
 
               {/* Research Interests Pills */}
