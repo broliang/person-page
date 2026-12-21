@@ -143,8 +143,8 @@ const PatentList: React.FC<{ patents: Patent[]; kind: 'patent' | 'software' }> =
   <ol className="list-decimal space-y-0 pl-6 text-[15px] leading-[1.6] text-slate-700 marker:text-slate-400">
     {patents.map((patent, index) => {
       const isSoftware = kind === 'software';
-      const numberLabel = isSoftware ? '登记号' : patent.number.startsWith('ZL') ? '专利号' : '申请号';
-      const dateLabel = isSoftware ? '日期' : patent.number.startsWith('ZL') ? '授权日期' : '申请日期';
+      const numberLabel = isSoftware ? '登记号' : '专利号';
+      const dateLabel = isSoftware ? '日期' : '授权日期';
 
       return (
         <li
@@ -169,15 +169,17 @@ const PatentList: React.FC<{ patents: Patent[]; kind: 'patent' | 'software' }> =
 );
 
 export const PatentsSection: React.FC<{ patents: Patent[] }> = ({ patents }) => {
-  const inventionPatents = patents.filter(patent => !patent.type.includes('软件') && !patent.type.includes('软著'));
+  const grantedPatents = patents
+    .filter(patent => patent.type === '发明专利' && patent.number.startsWith('ZL') && isKnownValue(patent.date))
+    .sort((a, b) => b.date.localeCompare(a.date));
   const softwareCopyrights = patents.filter(patent => patent.type.includes('软件') || patent.type.includes('软著'));
 
   return (
     <AcademicSection id="patents" title="专利软著">
       <div className="space-y-8">
         <div>
-          <h3 className="mb-4 text-base font-semibold text-slate-900">专利</h3>
-          <PatentList patents={inventionPatents} kind="patent" />
+          <h3 className="mb-4 text-base font-semibold text-slate-900">已授权发明专利（{grantedPatents.length} 项）</h3>
+          <PatentList patents={grantedPatents} kind="patent" />
         </div>
         <div>
           <h3 className="mb-4 text-base font-semibold text-slate-900">软件著作权</h3>

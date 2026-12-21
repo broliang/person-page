@@ -4,6 +4,7 @@ import React from 'react';
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
+import { PatentsSection } from '../components/AcademicSections';
 import profileData from '../public/profile.json';
 
 beforeEach(() => {
@@ -85,16 +86,33 @@ describe('academic list sections', () => {
     expect(kepo?.textContent).not.toContain('[Accepted]');
   });
 
-  it('separates patents and software copyrights and labels numbers without inventing status', async () => {
+  it('lists only granted inventions, newest first, separately from software copyrights', async () => {
     await renderLoadedApp();
     const section = screen.getByRole('heading', { name: '专利软著' }).closest('section');
 
-    expect(within(section as HTMLElement).getByRole('heading', { name: '专利' })).toBeTruthy();
+    const patents = profileData.patents.filter(patent => patent.type === '发明专利');
+    expect(within(section as HTMLElement).getByRole('heading', { name: `已授权发明专利（${patents.length} 项）` })).toBeTruthy();
     expect(within(section as HTMLElement).getByRole('heading', { name: '软件著作权' })).toBeTruthy();
-    expect(section?.querySelectorAll('[data-kind="patent"]')).toHaveLength(5);
+    const rows = section?.querySelectorAll('[data-kind="patent"]');
+    expect(rows).toHaveLength(patents.length);
+    expect(new Set(patents.map(patent => patent.number)).size).toBe(patents.length);
+    patents.sort((a, b) => b.date.localeCompare(a.date)).forEach((patent, index) => {
+      expect(patent.number).toMatch(/^ZL\d{12}\.[0-9X]$/);
+      expect(rows?.[index].textContent).toContain(patent.title);
+      expect(rows?.[index].textContent).toContain(`专利号 ${patent.number}, 授权日期 ${patent.date}`);
+    });
     expect(section?.querySelectorAll('[data-kind="software"]')).toHaveLength(2);
     expect(section?.textContent).toContain('专利号 ZL202110305818.4');
-    expect(section?.textContent).toContain('申请号 202210065665.5');
+    expect(section?.textContent).toContain('专利号 ZL202210065665.5, 授权日期 2026-01-06');
+    expect(section?.textContent).not.toContain('申请号');
     expect(section?.textContent).toContain('登记号 2022SR0317451');
+  });
+
+  it('hides application records even when they have a filing date', () => {
+    const grant = profileData.patents[0];
+    const application = { ...grant, title: '仅申请', number: 'CN202500000001.0' };
+    render(<PatentsSection patents={[application, grant]} />);
+    expect(screen.queryByText(application.title)).toBeNull();
+    expect(screen.getByRole('heading', { name: '已授权发明专利（1 项）' })).toBeTruthy();
   });
 });
