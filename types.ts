@@ -42,7 +42,14 @@ export interface Publication {
   isCorresponding?: boolean; // If S. Liang*
   pdfUrl?: string;
   pageUrl?: string;
-  status?: 'accepted';
+  status?: 'accepted' | 'early-access';
+  conference?: {
+    name?: string;
+    location: string;
+    dates: string;
+  };
+  onlineDate?: string; // YYYY-MM-DD or YYYY-MM, at the precision supplied by the publisher
+  publicationDate?: string;
 }
 
 export interface Patent {

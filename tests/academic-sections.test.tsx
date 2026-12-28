@@ -86,6 +86,42 @@ describe('academic list sections', () => {
     expect(kepo?.textContent).not.toContain('[Accepted]');
   });
 
+  it('separates event dates from publication dates and keeps DBLP venue details intact', async () => {
+    await renderLoadedApp();
+    const section = document.getElementById('publications')!;
+    const row = (title: RegExp) => within(section).getByText(title).closest('li')!;
+    const kepo = row(/^KEPo:/);
+    expect(kepo.textContent).toContain('WWW 2026: 2308-2319');
+    expect(kepo.textContent).toContain('Virtual Event [Dubai, United Arab Emirates], June 29 – July 3, 2026');
+    expect(kepo.querySelector('time')?.dateTime).toBe('2026-04-12');
+    expect(row(/^Why Supervised/).querySelector('time')?.textContent).toBe('July 2026');
+    expect(row(/^From Tradeoff/).textContent).toContain('ACM Trans. Inf. Syst. 44(5): 122:1-122:28 (2026)');
+    expect(row(/^GKA-GPT/).textContent).toContain('Knowl. Based Syst. 309: 112763 (2025)');
+    expect(row(/^Towards Pattern-aware/).textContent).toContain('VLDB 2025, London, United Kingdom');
+    expect(row(/^NeuroPath:/).querySelector('time')?.dateTime).toBe('2026-04-23');
+  });
+
+  it('does not infer a publication date or journal issue from the venue year', async () => {
+    await renderLoadedApp();
+    const rows = document.querySelectorAll('#publications ol > li');
+    rows.forEach((row, i) => {
+      const paper = profileData.publications[i];
+      if (paper.conference) {
+        expect(row.textContent).toContain(paper.conference.location);
+        expect(row.textContent).toContain(paper.conference.dates);
+      }
+      if (paper.status === 'accepted') {
+        expect(row.textContent).toContain('发表日期待定');
+        expect(row.querySelector('time')).toBeNull();
+      } else if (paper.status === 'early-access') {
+        expect(row.textContent).toContain('卷期待定');
+        expect(row.querySelector('time')?.dateTime).toBe(paper.onlineDate);
+      } else if (!paper.onlineDate && !paper.publicationDate) {
+        expect(row.textContent).toContain('发表日期待核实');
+      }
+    });
+  });
+
   it('lists only granted inventions, newest first, separately from software copyrights', async () => {
     await renderLoadedApp();
     const section = screen.getByRole('heading', { name: '专利软著' }).closest('section');

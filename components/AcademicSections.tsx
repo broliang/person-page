@@ -55,25 +55,38 @@ const sortPublicationsByYear = (publications: Publication[]) => publications
   })
   .map(({ publication }) => publication);
 
-const splitVenue = (venue: string, year: string) => {
-  const yearPattern = year.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const withoutYear = venue
-    .replace(new RegExp(`\\s*\\(${yearPattern}\\)\\s*$`), '')
-    .replace(new RegExp(`\\s+${yearPattern}(?=\\s*:|\\s*$)`), '')
-    .trim();
-  const colonIndex = withoutYear.indexOf(':');
-  const beforeColon = colonIndex >= 0 ? withoutYear.slice(0, colonIndex).trim() : withoutYear;
-  const afterColon = colonIndex >= 0 ? withoutYear.slice(colonIndex + 1).trim() : '';
-  const volumeMatch = beforeColon.match(/^(.*?)(?:\s+(\d+(?:\(\d+\))?))$/);
+const formatPublicationDate = (date: string) =>
+  new Date(date).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: date.length === 10 ? 'numeric' : undefined,
+    timeZone: 'UTC',
+  });
 
-  if (volumeMatch) {
-    return {
-      name: volumeMatch[1],
-      details: [volumeMatch[2], afterColon].filter(Boolean).join(': '),
-    };
-  }
+const PublicationDetails: React.FC<{ publication: Publication }> = ({ publication }) => {
+  const { conference, onlineDate, publicationDate, status } = publication;
+  const date = onlineDate || publicationDate;
 
-  return { name: beforeColon, details: afterColon };
+  return (
+    <p className="mt-1 text-[13px] leading-relaxed text-slate-500">
+      {conference && (
+        <>
+          {conference.name && <>{conference.name}, </>}
+          {conference.location}, {conference.dates}
+          <span className="mx-2" aria-hidden="true">·</span>
+        </>
+      )}
+      {date ? (
+        <>
+          {onlineDate ? '在线发表' : '发表'}{' '}
+          <time dateTime={date}>{formatPublicationDate(date)}</time>
+        </>
+      ) : (
+        status === 'accepted' ? '发表日期待定' : '发表日期待核实'
+      )}
+      {status === 'early-access' && <span className="ml-2">卷期待定</span>}
+    </p>
+  );
 };
 
 const HighlightedAuthors: React.FC<{ authors: string }> = ({ authors }) => (
@@ -104,19 +117,19 @@ export const PublicationsSection: React.FC<{ publications: Publication[] }> = ({
 
   return (
     <AcademicSection id="publications" title="科研论文">
-      <p className="mb-5 text-[14px] leading-[1.6] text-slate-500">* 表示通讯作者</p>
+      <p className="mb-5 text-[14px] leading-[1.6] text-slate-500">* 表示通讯作者。期刊按卷号（期号）列示，会议地点与会期另列。</p>
       <ol className="list-decimal space-y-0 pl-6 text-[15px] leading-[1.6] text-slate-700 marker:text-slate-400">
         {sortedPublications.map((publication, index) => {
-          const venue = splitVenue(publication.venue, publication.year);
+          const showYear = publication.year && !publication.venue.includes(publication.year);
 
           return (
             <li key={`${publication.title}-${index}`} className="break-words border-b border-slate-100 py-3.5 pl-2 first:pt-0 last:border-b-0 last:pb-0">
               <p>
-                <HighlightedAuthors authors={publication.authors} />,
-                {' “'}<PublicationTitle publication={publication} />{',” '}
-                <em className="text-slate-800">{venue.name}</em>
-                {venue.details && <>, {venue.details}</>}
-                {publication.year && <>, {publication.year}</>}.
+                <HighlightedAuthors authors={publication.authors} />:
+                {' '}<PublicationTitle publication={publication} />.{' '}
+                <em className="not-italic font-medium text-slate-800">{publication.venue}</em>
+                {showYear && <> ({publication.year})</>}
+                {publication.status === 'early-access' && <span className="ml-2 whitespace-nowrap text-[13px] text-slate-500">[Early Access]</span>}
                 {publication.status === 'accepted' && <span className="ml-2 whitespace-nowrap text-[13px] text-slate-500">[Accepted]</span>}
                 {publication.tags?.map(tag => (
                   <span key={tag} className="ml-2 whitespace-nowrap text-[13px] text-slate-500">[{tag}]</span>
@@ -125,6 +138,7 @@ export const PublicationsSection: React.FC<{ publications: Publication[] }> = ({
                   <a href={publication.pdfUrl} className="ml-2 whitespace-nowrap text-[14px] text-blue-700 hover:underline" {...externalLinkProps}>[PDF]</a>
                 )}
               </p>
+              <PublicationDetails publication={publication} />
             </li>
           );
         })}
