@@ -64,8 +64,9 @@ const formatPublicationDate = (date: string) =>
   });
 
 const PublicationDetails: React.FC<{ publication: Publication }> = ({ publication }) => {
-  const { conference, onlineDate, publicationDate, status } = publication;
+  const { conference, onlineDate, publicationDate } = publication;
   const date = onlineDate || publicationDate;
+  if (!conference && !date) return null;
 
   return (
     <p className="mt-1 text-[13px] leading-relaxed text-slate-500">
@@ -73,18 +74,15 @@ const PublicationDetails: React.FC<{ publication: Publication }> = ({ publicatio
         <>
           {conference.name && <>{conference.name}, </>}
           {conference.location}, {conference.dates}
-          <span className="mx-2" aria-hidden="true">·</span>
         </>
       )}
-      {date ? (
+      {conference && date && <span className="mx-2" aria-hidden="true">·</span>}
+      {date && (
         <>
           {onlineDate ? '在线发表' : '发表'}{' '}
           <time dateTime={date}>{formatPublicationDate(date)}</time>
         </>
-      ) : (
-        status === 'accepted' ? '发表日期待定' : '发表日期待核实'
       )}
-      {status === 'early-access' && <span className="ml-2">卷期待定</span>}
     </p>
   );
 };

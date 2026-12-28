@@ -101,7 +101,7 @@ describe('academic list sections', () => {
     expect(row(/^NeuroPath:/).querySelector('time')?.dateTime).toBe('2026-04-23');
   });
 
-  it('does not infer a publication date or journal issue from the venue year', async () => {
+  it('shows only verified dates without placeholders, empty rows or stray separators', async () => {
     await renderLoadedApp();
     const rows = document.querySelectorAll('#publications ol > li');
     rows.forEach((row, i) => {
@@ -110,16 +110,27 @@ describe('academic list sections', () => {
         expect(row.textContent).toContain(paper.conference.location);
         expect(row.textContent).toContain(paper.conference.dates);
       }
-      if (paper.status === 'accepted') {
-        expect(row.textContent).toContain('发表日期待定');
+      const date = paper.onlineDate || paper.publicationDate;
+      expect(row.textContent).not.toMatch(/待核实|待定|待分配/);
+      expect(row.querySelectorAll('p')).toHaveLength(paper.conference || date ? 2 : 1);
+      expect(row.textContent?.includes('·')).toBe(Boolean(paper.conference && date));
+      if (date) {
+        expect(row.querySelector('time')?.dateTime).toBe(date);
+      } else {
         expect(row.querySelector('time')).toBeNull();
-      } else if (paper.status === 'early-access') {
-        expect(row.textContent).toContain('卷期待定');
-        expect(row.querySelector('time')?.dateTime).toBe(paper.onlineDate);
-      } else if (!paper.onlineDate && !paper.publicationDate) {
-        expect(row.textContent).toContain('发表日期待核实');
       }
+      expect(row.textContent?.includes('[Early Access]')).toBe(paper.status === 'early-access');
     });
+  });
+
+  it('distinguishes corresponding authors from affiliation and equal contribution marks', async () => {
+    await renderLoadedApp();
+    const row = (title: RegExp) => screen.getByRole('link', { name: title }).closest('li')!;
+    const poison = row(/^When Poison Meets Structure/);
+    expect(poison.textContent).toContain('and Ke Qin*');
+    expect(poison.querySelector('strong')?.textContent).toBe('Shuang Liang');
+    expect(row(/^RobustPT:/).textContent).not.toContain('*');
+    expect(row(/^Beta-LR:/).textContent).toContain('Ke Qin*, and Shuang Liang*');
   });
 
   it('lists only granted inventions, newest first, separately from software copyrights', async () => {

@@ -23,7 +23,7 @@ const App: React.FC = () => {
 
   // Fetch data from public/profile.json
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}profile.json`)
+    fetch(`${import.meta.env.BASE_URL}profile.json`, { cache: 'no-cache' })
       .then(async response => {
         if (!response.ok) {
           throw new Error(`Failed to fetch profile data: ${response.status} ${response.statusText}`);
