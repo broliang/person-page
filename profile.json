@@ -208,13 +208,13 @@
       "pageUrl": "https://openreview.net/forum?id=XG5Qyr7wgj"
     },
     {
-      "authors": "Qizhi Chen, Junhao Wen, Shuang Liang*, Jiakai Li, Yizhuo Ma, Rongzheng Wang, and Ke Qin",
+      "authors": "Qizhi Chen, Junhao Wen, Shuang Liang, Jiakai Li, Yizhuo Ma, Rongzheng Wang, and Ke Qin*",
       "title": "When Poison Meets Structure: Topology-based Defense against Poisoning Attack on Graph-based Retrieval-Augmented Generation",
       "venue": "NeurIPS 2026",
       "conference": {"location": "Sydney, Australia", "dates": "December 6–12, 2026"},
       "year": "2026",
       "tags": ["CCF-A", "Poster"],
-      "isCorresponding": true,
+      "isCorresponding": false,
       "pageUrl": "https://openreview.net/forum?id=TirVWlIdjG"
     },
     {
@@ -472,14 +472,13 @@
       "pageUrl": "https://doi.org/10.1145/3690624.3709238"
     },
     {
-      "authors": "Ruiting Dai, Yuqiao Tan, Lisi Mo, Tao He, Ke Qin, and Shuang Liang*",
+      "authors": "Ruiting Dai, Yuqiao Tan, Lisi Mo, Tao He, Ke Qin, and Shuang Liang",
       "title": "RobustPT: Dynamic Disentanglement Prompt Tuning in Vision-Language Models with Missing Modalities",
       "venue": "ICMR 2025: 164-172",
       "conference": {"location": "Chicago, IL, USA", "dates": "June 30 – July 3, 2025"},
       "onlineDate": "2025-06-30",
       "year": "2025",
       "tags": ["CCF-B"],
-      "isCorresponding": true,
       "pageUrl": "https://doi.org/10.1145/3731715.3733423"
     },
     {
